@@ -1,7 +1,9 @@
 # qor-admin and go-bindata
 
 ```sh
-go-bindata -pkg qor_bindata_assetfs -prefix "$GOPATH/src/github.com/" -o bindata/qor/assetfs.go $(find $GOPATH/src/github.com/qor -name 'views' | tr '\n' ',' | sed 's#,#/... #g')
+go-bindata -pkg qor_bindata_assetfs -prefix "$GOPATH/src/github.com/" \
+    -o bindata/qor/assetfs.go $(find $GOPATH/src/github.com/qor \
+                      -name 'views' | tr '\n' ',' | sed 's#,#/... #g')
 ```
 
 `bindata/qor/adapter.go`:
@@ -25,7 +27,6 @@ func (a *AssetFsAdapter) RegisterPath(path string) error {
 }
 
 func (a *AssetFsAdapter) Asset(name string) ([]byte, error) {
-	log.Println("Asset()", name)
 	matches, err := a.Glob(name)
 	if err != nil {
 		return nil, err
