@@ -1,12 +1,14 @@
 # qor-admin and go-bindata
 
+Run in `bash`:
+
 ```sh
 go-bindata -pkg qor_bindata_assetfs -prefix "$GOPATH/src/github.com/" \
     -o bindata/qor/assetfs.go $(find $GOPATH/src/github.com/qor \
                       -name 'views' | tr '\n' ',' | sed 's#,#/... #g')
 ```
 
-`bindata/qor/adapter.go`:
+Create `bindata/qor/adapter.go`:
 
 ```go
 package qor_bindata_assetfs
@@ -65,7 +67,7 @@ func (a *AssetFsAdapter) Compile() error {
 }
 ```
 
-main.go (?)
+Add to admin:
 
 ```
 import qor_bindata "github.com/mediamarkt/process-alert/bindata/qor"
